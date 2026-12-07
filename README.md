@@ -4,7 +4,7 @@ Personal homepage at [ohpaul.com](https://ohpaul.com/), with a link to the [read
 
 Cloudflare Email Routing forwards all addresses at `@ohpaul.com` to `paul.oh1221@gmail.com`. The catch-all rule is active and the destination is verified. This is inbound forwarding; replies use the receiving Gmail account.
 
-The bio draws on [Paul’s LinkedIn profile](https://ca.linkedin.com/in/pauloh1221). Inference Health also lists Paul on its [founders page](https://inferencehealth.com/about).
+The bio draws on [Paul’s LinkedIn profile](https://ca.linkedin.com/in/pauloh1221), [Inference Health’s public bio](https://ca.linkedin.com/company/inference-health-ai), and the experience section of [Paul’s previous website](https://github.com/ohpaul/my-website/blob/main/src/components/Main.tsx). Paul supplied the Seoul, Toronto, and University of Waterloo introduction. The clinic company is deliberately unnamed. Historical job dates are omitted because the old site has stale end dates.
 
 To check the live page on Paul’s Mac with the installed Playwright headless shell, run:
 

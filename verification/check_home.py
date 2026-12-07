@@ -18,7 +18,7 @@ with sync_playwright() as playwright:
         if response: assert response.ok, response.status
         assert "Paul Oh" in page.title()
         assert page.get_by_role("heading", name="Paul Oh", exact=True).count() == 1
-        assert page.locator("header").inner_text().strip() == "Paul Oh"
+        assert page.locator("header h1").inner_text().strip() == "Paul Oh"
         assert page.locator('meta[name="description"]').get_attribute("content") == "Paul Oh is the co-founder and CTO of Inference Health."
         assert "Inference Health" in page.locator("main").inner_text()
         assert page.get_by_role("link", name="LinkedIn").count() == 1
@@ -27,7 +27,12 @@ with sync_playwright() as playwright:
         assert page.locator("img, picture").count() == 0
         assert page.get_by_role("heading", name="Now", exact=True).count() == 1
         assert page.get_by_role("heading", name="Past", exact=True).count() == 1
-        assert not any(place in page.locator("main").inner_text() for place in ("Toronto", "Vancouver", "based in"))
+        assert "Born in Seoul, raised in Toronto." in page.locator("header").inner_text()
+        assert "Computer Science at the University of Waterloo." in page.locator("header").inner_text()
+        assert "based in" not in page.locator("main").inner_text()
+        for company in ("Big Whale Labs", "Kite Gift", "Amazon Web Services", "Stanford Graduate School of Business", "Wayfair", "Mavennet", "Resolver", "Sunnybrook Research Institute"):
+            assert page.get_by_role("heading", name=company, exact=True).count() == 1
+        assert page.locator("#past + div article").count() == 9
         assert page.locator("body").evaluate("e => parseFloat(getComputedStyle(e).fontSize)") == 16
         assert page.locator("h1").evaluate("e => parseFloat(getComputedStyle(e).fontSize)") <= 28
         assert page.locator("main").bounding_box()["x"] >= 24

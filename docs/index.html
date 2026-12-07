@@ -13,8 +13,13 @@
     main { width: min(100% - 48px, 580px); margin: 88px auto 64px; }
     header { margin-bottom: 44px; }
     h1 { margin: 0; font-size: 28px; font-weight: 400; line-height: 1.25; letter-spacing: -.025em; }
+    header p { margin-top: 16px; color: #555; font-size: 14px; max-width: 34em; }
     section { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 24px; margin-bottom: 32px; }
     h2 { margin: 3px 0 0; font-size: 13px; font-weight: 400; color: #666; }
+    h3 { margin: 0; font-size: 16px; line-height: 1.65; font-weight: 400; }
+    article + article { margin-top: 28px; }
+    .role { margin: 2px 0 8px; font-size: 14px; color: #666; }
+    article p + p { margin-top: 0; }
     p { margin: 0; }
     p + p { margin-top: 12px; }
     a { color: inherit; font-weight: 400; text-decoration-color: #aaa; text-underline-offset: .18em; text-decoration-thickness: 1px; }
@@ -29,17 +34,64 @@
   <main>
     <header>
       <h1>Paul Oh</h1>
+      <p>Born in Seoul, raised in Toronto. Studied Computer Science at the University of Waterloo.</p>
     </header>
     <section aria-labelledby="now">
       <h2 id="now">Now</h2>
       <div>
         <p>Co-founder and CTO at <a href="https://inferencehealth.com/about">Inference Health</a>.</p>
-        <p>I build AI agents that help clinic staff get patients from referral to appointment.</p>
+        <p>I lead engineering across our voice, SMS, and fax systems. We build AI agents that handle administrative work for clinics and hospitals, from processing referrals to scheduling appointments.</p>
       </div>
     </section>
     <section aria-labelledby="past">
       <h2 id="past">Past</h2>
-      <p>Built and ran the software for a group of longevity clinics.</p>
+      <div>
+        <article>
+          <h3>Healthcare</h3>
+          <p class="role">Engineering</p>
+          <p>Built and operated the technology stack for a group of longevity clinics, and developed software for Canadian clinics and pharmacies.</p>
+        </article>
+        <article>
+          <h3>Big Whale Labs</h3>
+          <p class="role">Founding engineer · First employee</p>
+          <p>Worked on products built around zero-knowledge proofs, privacy, and social identity, using Solidity, Circom, and TypeScript.</p>
+        </article>
+        <article>
+          <h3>Kite Gift</h3>
+          <p class="role">Co-founder and CEO</p>
+          <p>Built a social commerce startup.</p>
+        </article>
+        <article>
+          <h3>Amazon Web Services</h3>
+          <p class="role">Software engineer</p>
+          <p>Worked on the S3 cloud database engineering team.</p>
+        </article>
+        <article>
+          <h3>Stanford Graduate School of Business</h3>
+          <p class="role">Product manager · Venture Capital Initiative</p>
+          <p>Worked on machine learning research into venture capital contracts with Ilya Strebulaev and Will Gornall.</p>
+        </article>
+        <article>
+          <h3>Wayfair</h3>
+          <p class="role">Software engineer</p>
+          <p>Worked on scalability and data engineering.</p>
+        </article>
+        <article>
+          <h3>Mavennet</h3>
+          <p class="role">Software engineer</p>
+          <p>Built full-stack and blockchain software with Go, Node.js, Solidity, and React.</p>
+        </article>
+        <article>
+          <h3>Resolver</h3>
+          <p class="role">Software engineer</p>
+          <p>Built responsive web interfaces in React.</p>
+        </article>
+        <article>
+          <h3>Sunnybrook Research Institute</h3>
+          <p class="role">Research assistant · Computer engineering</p>
+          <p>Worked in Kullervo Hynynen’s focused ultrasound lab on an electrical wave analysis device.</p>
+        </article>
+      </div>
     </section>
     <nav aria-label="More about Paul">
       <a href="https://www.linkedin.com/in/pauloh1221/">LinkedIn</a>
