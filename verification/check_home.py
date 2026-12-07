@@ -19,10 +19,10 @@ with sync_playwright() as playwright:
         assert "Paul Oh" in page.title()
         assert page.get_by_role("heading", name="Paul Oh · 오길한", exact=True).count() == 1
         assert page.locator("header h1").inner_text().strip() == "Paul Oh · 오길한"
-        assert page.locator("header blockquote p").inner_text() == "The heavens declare the glory of God; and the firmament sheweth his handywork."
-        assert page.locator("header blockquote cite").inner_text() == "Psalms 19:1 · KJV"
+        assert page.locator("header blockquote p").inner_text() == "“The heavens declare the glory of God; the skies proclaim the work of his hands.”"
+        assert page.locator("header blockquote cite").inner_text() == "Psalms 19:1 · NIV"
         assert page.locator("footer").count() == 0
-        assert page.locator("header blockquote").bounding_box()["y"] < page.locator("header > p").bounding_box()["y"]
+        assert page.locator("header blockquote").bounding_box()["y"] > page.locator("header > p").bounding_box()["y"]
         assert page.locator('meta[name="description"]').get_attribute("content") == "Paul Oh is the co-founder and CTO of Inference Health."
         assert "Inference Health" in page.locator("main").inner_text()
         assert page.get_by_role("link", name="LinkedIn").count() == 1
