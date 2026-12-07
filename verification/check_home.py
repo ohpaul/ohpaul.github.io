@@ -17,8 +17,9 @@ with sync_playwright() as playwright:
         response = page.goto(url, wait_until="load")
         if response: assert response.ok, response.status
         assert "Paul Oh" in page.title()
-        assert page.get_by_role("heading", name="Paul Oh", exact=True).count() == 1
-        assert page.locator("header h1").inner_text().strip() == "Paul Oh"
+        assert page.get_by_role("heading", name="Paul Oh · 오길한", exact=True).count() == 1
+        assert page.locator("header h1").inner_text().strip() == "Paul Oh · 오길한"
+        assert page.locator("footer").inner_text().strip() == "Psalms 19:1"
         assert page.locator('meta[name="description"]').get_attribute("content") == "Paul Oh is the co-founder and CTO of Inference Health."
         assert "Inference Health" in page.locator("main").inner_text()
         assert page.get_by_role("link", name="LinkedIn").count() == 1
@@ -31,15 +32,31 @@ with sync_playwright() as playwright:
         assert "Computer Science at the University of Waterloo." in page.locator("header").inner_text()
         assert "based in" not in page.locator("main").inner_text()
         for company in ("Various healthcare companies", "Big Whale Labs", "Amazon Web Services", "Stanford Graduate School of Business"):
-            assert page.get_by_role("heading", name=company, exact=True).count() == 1
+            assert page.locator("summary").filter(has_text=company).count() == 1
         for company in ("Kite Gift", "Wayfair", "Mavennet", "Resolver", "Sunnybrook Research Institute"):
             assert company not in page.locator("main").inner_text()
-        assert page.locator("#past + div article").count() == 4
+        rows = page.locator("#past + div details")
+        assert rows.count() == 4
+        for row in rows.all():
+            assert row.get_attribute("open") is None
+            assert not row.locator(".description").is_visible()
+            row.locator("summary").click()
+            assert row.locator(".description").is_visible()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            row.locator("summary").press("Enter")
+            assert row.get_attribute("open") is None
+        first = rows.first
+        first.locator("summary").focus()
+        page.keyboard.press("Space")
+        assert first.locator(".description").is_visible()
+        page.screenshot(path=str(Path(report).with_name(f"homepage-expanded-{width}.png")), full_page=True)
+        page.keyboard.press("Space")
+        assert first.get_attribute("open") is None
         assert page.locator("body").evaluate("e => parseFloat(getComputedStyle(e).fontSize)") == 16
         assert page.locator("h1").evaluate("e => parseFloat(getComputedStyle(e).fontSize)") <= 28
         assert page.locator("main").bounding_box()["x"] >= 24
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-        page.keyboard.press("Tab")
+        page.get_by_role("link", name="Inference Health", exact=True).focus()
         assert page.locator(":focus").evaluate("e => e.tagName === 'A'")
         page.screenshot(path=str(Path(report).with_name(f"homepage-{width}.png")), full_page=True)
         observations.append({"width": width, "height": height, "title": page.title(), "visible_links": page.get_by_role("link").count(), "text_hash": sha256(page.locator("main").inner_text().encode()).hexdigest()})

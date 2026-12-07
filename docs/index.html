@@ -16,10 +16,17 @@
     header p { margin-top: 16px; color: #555; font-size: 14px; max-width: 34em; }
     section { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 24px; margin-bottom: 32px; }
     h2 { margin: 3px 0 0; font-size: 13px; font-weight: 400; color: #666; }
-    h3 { margin: 0; font-size: 16px; line-height: 1.65; font-weight: 400; }
-    article + article { margin-top: 28px; }
+    #past { margin-top: 16px; }
+    details { border-bottom: 1px solid #e5e5e5; }
+    details:first-child { border-top: 1px solid #e5e5e5; }
+    summary { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; flex: none; color: #666; }
+    details[open] > summary::after { content: "−"; }
+    summary:focus-visible { outline: 2px solid #222; outline-offset: 4px; }
+    .description { padding: 0 0 16px; }
     .role { margin: 2px 0 8px; font-size: 14px; color: #666; }
-    article p + p { margin-top: 0; }
+    .description p + p { margin-top: 0; }
     p { margin: 0; }
     p + p { margin-top: 12px; }
     a { color: inherit; font-weight: 400; text-decoration-color: #aaa; text-underline-offset: .18em; text-decoration-thickness: 1px; }
@@ -27,13 +34,14 @@
     a:focus-visible { outline: 2px solid #222; outline-offset: 4px; }
     nav { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 40px; padding-top: 16px; border-top: 1px solid #e5e5e5; }
     nav a { display: inline-flex; min-height: 44px; align-items: center; font-size: 14px; }
+    footer { margin-top: 24px; color: #666; font-size: 13px; }
     @media (max-width: 480px) { main { margin-top: 48px; } section { grid-template-columns: 44px minmax(0, 1fr); gap: 16px; } }
   </style>
 </head>
 <body>
   <main>
     <header>
-      <h1>Paul Oh</h1>
+      <h1>Paul Oh · <span lang="ko">오길한</span></h1>
       <p>Born in Seoul, raised in Toronto. Studied Computer Science at the University of Waterloo.</p>
     </header>
     <section aria-labelledby="now">
@@ -46,32 +54,41 @@
     <section aria-labelledby="past">
       <h2 id="past">Past</h2>
       <div>
-        <article>
-          <h3>Various healthcare companies</h3>
+        <details>
+          <summary>Various healthcare companies</summary>
+          <div class="description">
           <p class="role">Engineering</p>
           <p>Built and operated the technology stack for a group of longevity clinics, and developed software for Canadian clinics and pharmacies.</p>
-        </article>
-        <article>
-          <h3>Big Whale Labs</h3>
+          </div>
+        </details>
+        <details>
+          <summary>Big Whale Labs</summary>
+          <div class="description">
           <p class="role">Founding engineer · First employee</p>
           <p>Worked on products built around zero-knowledge proofs, privacy, and social identity, using Solidity, Circom, and TypeScript.</p>
-        </article>
-        <article>
-          <h3>Amazon Web Services</h3>
+          </div>
+        </details>
+        <details>
+          <summary>Amazon Web Services</summary>
+          <div class="description">
           <p class="role">Software engineer</p>
           <p>Worked on the S3 cloud database engineering team.</p>
-        </article>
-        <article>
-          <h3>Stanford Graduate School of Business</h3>
+          </div>
+        </details>
+        <details>
+          <summary>Stanford Graduate School of Business</summary>
+          <div class="description">
           <p class="role">Product manager · Venture Capital Initiative</p>
           <p>Worked on machine learning research into venture capital contracts with Ilya Strebulaev and Will Gornall.</p>
-        </article>
+          </div>
+        </details>
       </div>
     </section>
     <nav aria-label="More about Paul">
       <a href="https://www.linkedin.com/in/pauloh1221/">LinkedIn</a>
       <a href="/reading-library/">Reading library</a>
     </nav>
+    <footer>Psalms 19:1</footer>
   </main>
 </body>
 </html>
