@@ -30,9 +30,11 @@ with sync_playwright() as playwright:
         assert "Born in Seoul, raised in Toronto." in page.locator("header").inner_text()
         assert "Computer Science at the University of Waterloo." in page.locator("header").inner_text()
         assert "based in" not in page.locator("main").inner_text()
-        for company in ("Big Whale Labs", "Kite Gift", "Amazon Web Services", "Stanford Graduate School of Business", "Wayfair", "Mavennet", "Resolver", "Sunnybrook Research Institute"):
+        for company in ("Various healthcare companies", "Big Whale Labs", "Amazon Web Services", "Stanford Graduate School of Business"):
             assert page.get_by_role("heading", name=company, exact=True).count() == 1
-        assert page.locator("#past + div article").count() == 9
+        for company in ("Kite Gift", "Wayfair", "Mavennet", "Resolver", "Sunnybrook Research Institute"):
+            assert company not in page.locator("main").inner_text()
+        assert page.locator("#past + div article").count() == 4
         assert page.locator("body").evaluate("e => parseFloat(getComputedStyle(e).fontSize)") == 16
         assert page.locator("h1").evaluate("e => parseFloat(getComputedStyle(e).fontSize)") <= 28
         assert page.locator("main").bounding_box()["x"] >= 24
