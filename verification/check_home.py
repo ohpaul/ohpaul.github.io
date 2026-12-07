@@ -40,6 +40,8 @@ with sync_playwright() as playwright:
             assert company not in page.locator("main").inner_text()
         rows = page.locator("#past + div details")
         assert rows.count() == 4
+        bwl = rows.filter(has=page.locator("summary", has_text="Big Whale Labs"))
+        assert not any(language in bwl.inner_text() for language in ("Solidity", "Circom", "TypeScript"))
         for row in rows.all():
             assert row.get_attribute("open") is None
             assert not row.locator(".description").is_visible()
