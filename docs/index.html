@@ -14,6 +14,9 @@
     header { margin-bottom: 44px; }
     h1 { margin: 0; font-size: 28px; font-weight: 400; line-height: 1.25; letter-spacing: -.025em; }
     header p { margin-top: 16px; color: #555; font-size: 14px; max-width: 34em; }
+    blockquote { margin: 24px 0; font-size: 14px; color: #555; }
+    blockquote p { margin: 0; }
+    blockquote cite { display: block; margin-top: 8px; font-size: 13px; font-style: normal; color: #666; }
     section { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 24px; margin-bottom: 32px; }
     h2 { margin: 3px 0 0; font-size: 13px; font-weight: 400; color: #666; }
     #past { margin-top: 16px; }
@@ -34,7 +37,6 @@
     a:focus-visible { outline: 2px solid #222; outline-offset: 4px; }
     nav { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 40px; padding-top: 16px; border-top: 1px solid #e5e5e5; }
     nav a { display: inline-flex; min-height: 44px; align-items: center; font-size: 14px; }
-    footer { margin-top: 24px; color: #666; font-size: 13px; }
     @media (max-width: 480px) { main { margin-top: 48px; } section { grid-template-columns: 44px minmax(0, 1fr); gap: 16px; } }
   </style>
 </head>
@@ -42,6 +44,10 @@
   <main>
     <header>
       <h1>Paul Oh · <span lang="ko">오길한</span></h1>
+      <blockquote>
+        <p>The heavens declare the glory of God; and the firmament sheweth his handywork.</p>
+        <cite>Psalms 19:1 · KJV</cite>
+      </blockquote>
       <p>Born in Seoul, raised in Toronto. Studied Computer Science at the University of Waterloo.</p>
     </header>
     <section aria-labelledby="now">
@@ -88,7 +94,6 @@
       <a href="https://www.linkedin.com/in/pauloh1221/">LinkedIn</a>
       <a href="/reading-library/">Reading library</a>
     </nav>
-    <footer>Psalms 19:1</footer>
   </main>
 </body>
 </html>
