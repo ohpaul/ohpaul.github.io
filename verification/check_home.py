@@ -25,9 +25,16 @@ with sync_playwright() as playwright:
         assert "pauloh1221" in page.get_by_role("link",name="LinkedIn").get_attribute("href")
         assert page.get_by_role("link", name="Reading library").count() == 1
         assert page.locator("img, picture").count() == 0
+        assert page.get_by_role("heading", name="Now", exact=True).count() == 1
+        assert page.get_by_role("heading", name="Past", exact=True).count() == 1
+        assert not any(place in page.locator("main").inner_text() for place in ("Toronto", "Vancouver", "based in"))
+        assert page.locator("body").evaluate("e => parseFloat(getComputedStyle(e).fontSize)") == 16
+        assert page.locator("h1").evaluate("e => parseFloat(getComputedStyle(e).fontSize)") <= 28
+        assert page.locator("main").bounding_box()["x"] >= 24
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.keyboard.press("Tab")
         assert page.locator(":focus").evaluate("e => e.tagName === 'A'")
+        page.screenshot(path=str(Path(report).with_name(f"homepage-{width}.png")), full_page=True)
         observations.append({"width": width, "height": height, "title": page.title(), "visible_links": page.get_by_role("link").count(), "text_hash": sha256(page.locator("main").inner_text().encode()).hexdigest()})
         page.close()
     browser.close()
