@@ -28,13 +28,10 @@
     details[open] > summary::after { content: "−"; }
     summary:focus-visible { outline: 2px solid #222; outline-offset: 4px; }
     .description { padding: 0 0 16px; }
-    .description ul { margin: 0; padding-left: 20px; }
-    .description li + li { margin-top: 8px; }
-    .description .internships { list-style: none; padding: 0; }
-    .internships > li + li { margin-top: 24px; }
+    .internships article + article { margin-top: 24px; }
     h3 { margin: 0; font-size: 16px; font-weight: 400; }
     .role { margin: 2px 0 8px; font-size: 14px; color: #666; }
-    .description p + p { margin-top: 0; }
+    .description p + p:not(.role) { margin-top: 12px; }
     p { margin: 0; }
     p + p { margin-top: 12px; }
     a { color: inherit; font-weight: 400; text-decoration-color: #aaa; text-underline-offset: .18em; text-decoration-thickness: 1px; }
@@ -69,13 +66,8 @@
           <summary>Various Companies</summary>
           <div class="description">
             <p class="role">Builder &amp; Operator</p>
-            <ul>
-              <li>Built and operated a longevity clinic chain's entire technology stack from the ground up</li>
-              <li>Developed multiple healthtech products for Canadian clinics and pharmacies, building the full technology stack for each</li>
-              <li>Developed and launched zkp-powered crypto products, NFTs</li>
-              <li>Developed and operated automated trading systems</li>
-              <li>Launched and operated an education services business</li>
-            </ul>
+            <p>Built and operated a longevity clinic chain's entire technology stack from the ground up. Developed multiple healthtech products for Canadian clinics and pharmacies, building the full technology stack for each.</p>
+            <p>Developed and launched zkp-powered crypto products, NFTs. Developed and operated automated trading systems. Launched and operated an education services business.</p>
           </div>
         </details>
         <details>
@@ -89,10 +81,7 @@
           <summary>Stanford University Graduate School of Business</summary>
           <div class="description">
             <p class="role">Machine Learning Research Scientist</p>
-            <ul>
-              <li>Venture Capital ML research on financial contracts at Stanford GSB with Harvard Business School + Techstars</li>
-              <li>Research under Dr. Ilya A. Strebulaev and Dr. Will Gornall</li>
-            </ul>
+            <p>Venture Capital ML research on financial contracts at Stanford GSB with Harvard Business School + Techstars. Research under Dr. Ilya A. Strebulaev and Dr. Will Gornall.</p>
           </div>
         </details>
         <details>
@@ -105,32 +94,28 @@
         <details>
           <summary>Internships</summary>
           <div class="description">
-            <ul class="internships">
-              <li>
+            <div class="internships">
+              <article>
                 <h3>Wayfair</h3>
                 <p class="role">Software Engineer</p>
                 <p>Data Engineering</p>
-              </li>
-              <li>
+              </article>
+              <article>
                 <h3>Mavennet</h3>
                 <p class="role">Software Engineer</p>
                 <p>Full-stack, Smart contracts, Blockchain</p>
-              </li>
-              <li>
+              </article>
+              <article>
                 <h3>Resolver, a Kroll Business</h3>
                 <p class="role">Software Engineer</p>
                 <p>Frontend, Mobile</p>
-              </li>
-              <li>
+              </article>
+              <article>
                 <h3>Sunnybrook Health Sciences Centre</h3>
                 <p class="role">Research Assistant - Computer Engineering</p>
-                <ul>
-                  <li>University of Toronto's Focused Ultrasound Lab</li>
-                  <li>Research under Dr. Kullervo Hynynen</li>
-                  <li>End-to-end electrical wave analysis device</li>
-                </ul>
-              </li>
-            </ul>
+                <p>University of Toronto's Focused Ultrasound Lab. Research under Dr. Kullervo Hynynen. End-to-end electrical wave analysis device.</p>
+              </article>
+            </div>
           </div>
         </details>
       </div>

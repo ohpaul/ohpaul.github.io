@@ -42,7 +42,7 @@ with sync_playwright() as playwright:
             assert company not in page.locator("main").inner_text()
         rows = page.locator("#past + div details")
         assert rows.count() == 5
-        assert rows.filter(has_text="Various Companies").locator("li").count() == 5
+        assert page.locator("main ul, main ol").count() == 0
         assert "S3 Index Cloud Database Engineering" in rows.filter(has_text="Amazon Web Services (AWS)").text_content()
         for forbidden in ("2023", "2022", "2021", "2020", "2019", "2017", "Vancouver", "California", "Greater Boston", "Toronto, Canada"):
             assert forbidden not in page.locator("#past + div").text_content()
