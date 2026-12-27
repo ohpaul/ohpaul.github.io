@@ -34,12 +34,21 @@ with sync_playwright() as playwright:
         assert "Born in Seoul, raised in Toronto." in page.locator("header").inner_text()
         assert "Computer Science at the University of Waterloo." in page.locator("header").inner_text()
         assert "based in" not in page.locator("main").inner_text()
-        for company in ("Various healthcare companies", "Big Whale Labs", "Amazon Web Services", "Stanford Graduate School of Business"):
+        bio = page.locator("header > p").inner_text()
+        assert bio.index("University of Waterloo") < bio.index("TOPS")
+        for company in ("Various Companies", "Big Whale Labs", "Amazon Web Services (AWS)", "Stanford University Graduate School of Business", "Internships"):
             assert page.locator("summary").filter(has_text=company).count() == 1
-        for company in ("Kite Gift", "Wayfair", "Mavennet", "Resolver", "Sunnybrook Research Institute"):
+        for company in ("Kite Gift", "Various healthcare companies", "First Employee"):
             assert company not in page.locator("main").inner_text()
         rows = page.locator("#past + div details")
-        assert rows.count() == 4
+        assert rows.count() == 5
+        assert rows.filter(has_text="Various Companies").locator("li").count() == 5
+        assert "S3 Index Cloud Database Engineering" in rows.filter(has_text="Amazon Web Services (AWS)").text_content()
+        for forbidden in ("2023", "2022", "2021", "2020", "2019", "2017", "Vancouver", "California", "Greater Boston", "Toronto, Canada"):
+            assert forbidden not in page.locator("#past + div").text_content()
+        internships = rows.filter(has=page.locator("summary", has_text="Internships"))
+        for company in ("Wayfair", "Mavennet", "Resolver, a Kroll Business", "Sunnybrook Health Sciences Centre"):
+            assert internships.get_by_role("heading", name=company, exact=True, include_hidden=True).count() == 1
         bwl = rows.filter(has=page.locator("summary", has_text="Big Whale Labs"))
         assert not any(language in bwl.inner_text() for language in ("Solidity", "Circom", "TypeScript"))
         for row in rows.all():

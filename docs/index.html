@@ -28,6 +28,11 @@
     details[open] > summary::after { content: "−"; }
     summary:focus-visible { outline: 2px solid #222; outline-offset: 4px; }
     .description { padding: 0 0 16px; }
+    .description ul { margin: 0; padding-left: 20px; }
+    .description li + li { margin-top: 8px; }
+    .description .internships { list-style: none; padding: 0; }
+    .internships > li + li { margin-top: 24px; }
+    h3 { margin: 0; font-size: 16px; font-weight: 400; }
     .role { margin: 2px 0 8px; font-size: 14px; color: #666; }
     .description p + p { margin-top: 0; }
     p { margin: 0; }
@@ -44,7 +49,7 @@
   <main>
     <header>
       <h1>Paul Oh · <span lang="ko">오길한</span></h1>
-      <p>Born in Seoul, raised in Toronto. Attended TOPS at Marc Garneau CI for high school. Studied Computer Science at the University of Waterloo.</p>
+      <p>Born in Seoul, raised in Toronto. Studied Computer Science at the University of Waterloo. Attended TOPS at Marc Garneau CI for high school.</p>
       <blockquote>
         <p>“The heavens declare the glory of God; the skies proclaim the work of his hands.”</p>
         <cite>Psalms 19:1 · NIV</cite>
@@ -61,31 +66,71 @@
       <h2 id="past">Past</h2>
       <div>
         <details>
-          <summary>Various healthcare companies</summary>
+          <summary>Various Companies</summary>
           <div class="description">
-          <p class="role">Engineering</p>
-          <p>Built and operated the technology stack for a group of longevity clinics, and developed software for Canadian clinics and pharmacies.</p>
+            <p class="role">Builder &amp; Operator</p>
+            <ul>
+              <li>Built and operated a longevity clinic chain's entire technology stack from the ground up</li>
+              <li>Developed multiple healthtech products for Canadian clinics and pharmacies, building the full technology stack for each</li>
+              <li>Developed and launched zkp-powered crypto products, NFTs</li>
+              <li>Developed and operated automated trading systems</li>
+              <li>Launched and operated an education services business</li>
+            </ul>
           </div>
         </details>
         <details>
           <summary>Big Whale Labs</summary>
           <div class="description">
-          <p class="role">Founding Engineer · First Employee</p>
-          <p>Worked on products built around zero-knowledge proofs, privacy, and social identity.</p>
+            <p class="role">Founding Engineer</p>
+            <p>Full-stack, crypto, zk proofs, social, smart contracts</p>
           </div>
         </details>
         <details>
-          <summary>Amazon Web Services</summary>
+          <summary>Stanford University Graduate School of Business</summary>
           <div class="description">
-          <p class="role">Software Engineer</p>
-          <p>Worked on the S3 cloud database engineering team.</p>
+            <p class="role">Machine Learning Research Scientist</p>
+            <ul>
+              <li>Venture Capital ML research on financial contracts at Stanford GSB with Harvard Business School + Techstars</li>
+              <li>Research under Dr. Ilya A. Strebulaev and Dr. Will Gornall</li>
+            </ul>
           </div>
         </details>
         <details>
-          <summary>Stanford Graduate School of Business</summary>
+          <summary>Amazon Web Services (AWS)</summary>
           <div class="description">
-          <p class="role">Machine Learning Research Scientist · Venture Capital Initiative</p>
-          <p>Worked on machine learning research into venture capital contracts with Ilya Strebulaev and Will Gornall.</p>
+            <p class="role">Software Engineer</p>
+            <p>S3 Index Cloud Database Engineering</p>
+          </div>
+        </details>
+        <details>
+          <summary>Internships</summary>
+          <div class="description">
+            <ul class="internships">
+              <li>
+                <h3>Wayfair</h3>
+                <p class="role">Software Engineer</p>
+                <p>Data Engineering</p>
+              </li>
+              <li>
+                <h3>Mavennet</h3>
+                <p class="role">Software Engineer</p>
+                <p>Full-stack, Smart contracts, Blockchain</p>
+              </li>
+              <li>
+                <h3>Resolver, a Kroll Business</h3>
+                <p class="role">Software Engineer</p>
+                <p>Frontend, Mobile</p>
+              </li>
+              <li>
+                <h3>Sunnybrook Health Sciences Centre</h3>
+                <p class="role">Research Assistant - Computer Engineering</p>
+                <ul>
+                  <li>University of Toronto's Focused Ultrasound Lab</li>
+                  <li>Research under Dr. Kullervo Hynynen</li>
+                  <li>End-to-end electrical wave analysis device</li>
+                </ul>
+              </li>
+            </ul>
           </div>
         </details>
       </div>
