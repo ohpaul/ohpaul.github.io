@@ -23,7 +23,7 @@ with sync_playwright() as playwright:
         assert page.locator("header blockquote cite").inner_text() == "Psalms 19:1 · NIV"
         assert page.locator("footer").count() == 0
         assert page.locator("header blockquote").bounding_box()["y"] > page.locator("header > p").bounding_box()["y"]
-        assert page.locator('meta[name="description"]').get_attribute("content") == "Paul Oh is the co-founder and CTO of Inference Health."
+        assert page.locator('meta[name="description"]').get_attribute("content") == "Paul Oh is the CTO & Co-Founder of Inference Health."
         assert "Inference Health" in page.locator("main").inner_text()
         assert page.get_by_role("link", name="LinkedIn").count() == 1
         assert "pauloh1221" in page.get_by_role("link",name="LinkedIn").get_attribute("href")
