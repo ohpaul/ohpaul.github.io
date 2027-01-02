@@ -26,7 +26,7 @@ with sync_playwright() as playwright:
         assert page.locator('meta[name="description"]').get_attribute("content") == "Paul Oh is the CTO & Co-Founder of Inference Health."
         assert "Inference Health" in page.locator("main").inner_text()
         assert page.get_by_role("link", name="LinkedIn").count() == 1
-        assert "pauloh1221" in page.get_by_role("link",name="LinkedIn").get_attribute("href")
+        assert page.get_by_role("link",name="LinkedIn").get_attribute("href") == "https://linkedin.com/in/ohpaul/"
         assert page.get_by_role("link", name="Reading library").count() == 1
         assert page.locator("img, picture").count() == 0
         assert page.get_by_role("heading", name="Now", exact=True).count() == 1
